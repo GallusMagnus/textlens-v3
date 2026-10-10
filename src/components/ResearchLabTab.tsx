@@ -40,7 +40,7 @@ const explorerTabs: Array<{ id: ExplorerTab; label: string }> = [
 ];
 
 const humanitarianCrises = [
-  { name: 'Gaza / oPt / Israel', terms: ['Gaza', 'Palestine', 'Palestinian', 'Israel', 'Israeli'] },
+  { name: 'Gaza and West Bank', terms: ['Gaza', 'Palestine', 'Palestinian', 'Israel', 'Israeli'] },
   { name: 'Sudan', terms: ['Sudan', 'Darfur'] },
   { name: 'DRC / Congo', terms: ['Democratic Republic of Congo', 'Democratic Republic of the Congo', 'DRC', 'Congo', 'Kivu'] },
   { name: 'Yemen', terms: ['Yemen', 'Yemeni'] },
