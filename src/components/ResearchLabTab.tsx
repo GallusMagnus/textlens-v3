@@ -24,6 +24,7 @@ import type {
   LiteratureCorpusStore,
   LiteratureCorpusSummary,
 } from '../research/literatureCorpus';
+import HumanitarianManuscriptPreview from './HumanitarianManuscriptPreview';
 
 const HUMANITARIAN_DASHBOARD_PATH = '/research/humanitarian-attention/index.html';
 const DASHBOARD_MONITOR_ID = 'humanitarian-dashboard-corpus';
@@ -568,27 +569,25 @@ export default function ResearchLabTab({ onLoadCorpusItemForAnalysis }: Research
           </span>
           <span className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-mono font-bold text-slate-650">
             <Globe2 className="w-3.5 h-3.5 text-slate-500" />
-            2023-01-01 onward
+            Monitor: 2023-01-01 onward
           </span>
           <span className="inline-flex items-center gap-1.5 rounded border border-slate-200 bg-white px-2.5 py-1 text-[10px] font-mono font-bold text-slate-650">
             <BarChart3 className="w-3.5 h-3.5 text-slate-500" />
-            Core 4 / expanded journals
+            Core 4 / other 30 journals
           </span>
         </div>
       </div>
 
-      <section className="bg-white border border-slate-200 rounded-lg shadow-2xs overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-150 bg-slate-50/55 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
-          <div className="space-y-1">
-            <h3 className="text-xs font-bold font-mono text-slate-900 uppercase tracking-widest flex items-center gap-2">
-              <BarChart3 className="w-4 h-4 text-indigo-655" />
-              <span>Dashboard</span>
-            </h3>
-            <p className="text-xs text-slate-500 max-w-3xl">
-              Humanitarian attention across the defined health-sciences journal set.
-            </p>
-          </div>
+      <HumanitarianManuscriptPreview />
 
+      <details className="bg-white border border-slate-200 rounded-lg shadow-2xs overflow-hidden">
+        <summary className="cursor-pointer px-5 py-4 bg-slate-50/55 text-xs font-bold font-mono uppercase tracking-widest text-slate-800">
+          July 2026 pilot dashboard archive
+        </summary>
+        <div className="px-5 py-4 border-t border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          <p className="max-w-3xl text-xs leading-relaxed text-slate-600">
+            Earlier 11-crisis pilot with a different study window and need denominator. Its article matches are rule-based candidates, not independently audited. The headline ratio belongs to that pilot and is not a result of the current manuscript.
+          </p>
           <a
             href={HUMANITARIAN_DASHBOARD_PATH}
             target="_blank"
@@ -596,19 +595,18 @@ export default function ResearchLabTab({ onLoadCorpusItemForAnalysis }: Research
             className="inline-flex items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-[11px] font-mono font-bold text-slate-700 hover:bg-slate-50 hover:text-indigo-700 transition-colors"
           >
             <ExternalLink className="w-3.5 h-3.5" />
-            <span>Open Full Page</span>
+            <span>Open pilot full page</span>
           </a>
         </div>
-
         <div className="bg-slate-100/80 p-3">
           <iframe
-            title="Humanitarian Attention Dashboard"
+            title="July 2026 humanitarian attention pilot dashboard archive"
             src={HUMANITARIAN_DASHBOARD_PATH}
             loading="lazy"
             className="block w-full h-[78vh] min-h-[680px] rounded-md border border-slate-200 bg-white"
           />
         </div>
-      </section>
+      </details>
 
       <section className="bg-white border border-slate-200 rounded-lg shadow-2xs overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-150 bg-slate-50/55">
@@ -618,7 +616,7 @@ export default function ResearchLabTab({ onLoadCorpusItemForAnalysis }: Research
               <span>Literature Monitor</span>
             </h3>
             <p className="text-xs text-slate-500 max-w-3xl">
-              Defined PubMed search, stored corpus, and on-demand updates for this research area.
+              Defined PubMed search, stored corpus, and on-demand updates for this research area. This monitor is separate from the frozen manuscript preview above.
             </p>
           </div>
         </div>
@@ -641,7 +639,7 @@ export default function ResearchLabTab({ onLoadCorpusItemForAnalysis }: Research
             <div className="p-4 grid grid-cols-1 xl:grid-cols-[1fr_220px] gap-4">
               <div className="space-y-3">
                 <p className="text-xs text-slate-600 leading-relaxed max-w-4xl">
-                  This runs the same PubMed title/abstract query used by the Humanitarian Attention Dashboard, against the same journal set. It stores the fetched metadata and abstracts as the dashboard corpus for later slicing, review, and TextLens analysis.
+                  This runs the PubMed title/abstract query used by the July 2026 pilot dashboard, against the same journal set. It stores fetched metadata and abstracts for later slicing, review, and TextLens analysis; it does not update the manuscript preview.
                 </p>
 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3">

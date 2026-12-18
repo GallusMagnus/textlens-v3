@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; style-src 'unsafe-inline' blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; img-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; font-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; media-src blob: data: https://cdnjs.cloudflare.com https://cdn.jsdelivr.net https://esm.sh https://fonts.bunny.net https://fonts.googleapis.com https://fonts.gstatic.com https://unpkg.com; worker-src blob:; connect-src blob: data:; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Humanitarian Attention Dashboard Pubmed</title>
-<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 2rem);margin:0 auto;border:0}</style>
+<title>Humanitarian Attention Dashboard — July 2026 Pilot Archive</title>
+<style>:root{color-scheme:light dark;background:light-dark(rgb(255 255 255), rgb(24 24 24))}html,body{margin:0}body{box-sizing:border-box;padding:1rem;background:inherit;font-family:system-ui,sans-serif}.archive-note{box-sizing:border-box;max-width:736px;margin:0 auto 1rem;padding:.75rem 1rem;border:1px solid #fbbf24;border-radius:8px;background:#fffbeb;color:#78350f;font-size:12px;line-height:1.5}iframe{display:block;width:100%;max-width:736px;height:calc(100vh - 7rem);min-height:680px;margin:0 auto;border:0}</style>
 </head>
 <body>
+<div class="archive-note" role="note"><strong>July 2026 pilot archive.</strong> This earlier 11-crisis analysis uses a different study window and need denominator. Its article matches are rule-based candidates awaiting independent human review. The headline ratio is not a result of the current manuscript.</div>
 <iframe sandbox="allow-scripts allow-downloads" referrerpolicy="no-referrer" title="Humanitarian Attention Dashboard Pubmed" srcdoc="&lt;!doctype html&gt;
 &lt;html lang=&quot;en&quot;&gt;
 &lt;head&gt;
@@ -1273,7 +1274,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         &lt;select data-sort&gt;
           &lt;option value=&quot;ratio-desc&quot;&gt;Over-indexed first&lt;/option&gt;
           &lt;option value=&quot;ratio-asc&quot;&gt;Under-indexed first&lt;/option&gt;
-          &lt;option value=&quot;observed-desc&quot;&gt;Audited matches&lt;/option&gt;
+          &lt;option value=&quot;observed-desc&quot;&gt;Rule-matched pairs&lt;/option&gt;
           &lt;option value=&quot;burden-desc&quot;&gt;Suffering burden&lt;/option&gt;
         &lt;/select&gt;
       &lt;/label&gt;
@@ -1284,7 +1285,7 @@ html&gt;body{padding:0}&lt;/style&gt;
 
   &lt;section id=&quot;had-overview&quot; class=&quot;had-top had-tab-panel had-section&quot; data-tab-panel=&quot;overview&quot; role=&quot;tabpanel&quot; aria-label=&quot;Overview&quot; aria-live=&quot;polite&quot;&gt;
     &lt;div class=&quot;had-panel&quot;&gt;
-      &lt;div class=&quot;had-stat-label&quot;&gt;Audited article-crisis matches&lt;/div&gt;
+      &lt;div class=&quot;had-stat-label&quot;&gt;Rule-matched article-crisis pairs&lt;/div&gt;
       &lt;div class=&quot;had-stat-value&quot; data-total-articles&gt;0&lt;/div&gt;
       &lt;div class=&quot;had-note&quot; data-total-note&gt;title/abstract-visible humanitarian + geography match&lt;/div&gt;
     &lt;/div&gt;
@@ -1316,7 +1317,7 @@ html&gt;body{padding:0}&lt;/style&gt;
             &lt;option value=&quot;severity-desc&quot;&gt;Severity&lt;/option&gt;
             &lt;option value=&quot;pin-desc&quot;&gt;People in need&lt;/option&gt;
             &lt;option value=&quot;months-desc&quot;&gt;Duration&lt;/option&gt;
-            &lt;option value=&quot;audited-desc&quot;&gt;Audited matches&lt;/option&gt;
+            &lt;option value=&quot;audited-desc&quot;&gt;Rule-matched pairs&lt;/option&gt;
             &lt;option value=&quot;name-asc&quot;&gt;Name&lt;/option&gt;
           &lt;/select&gt;
         &lt;/label&gt;
@@ -1331,7 +1332,7 @@ html&gt;body{padding:0}&lt;/style&gt;
           &lt;th class=&quot;had-period&quot;&gt;Period&lt;/th&gt;
           &lt;th&gt;Months&lt;/th&gt;
           &lt;th&gt;Burden&lt;/th&gt;
-          &lt;th&gt;Audited&lt;/th&gt;
+          &lt;th&gt;Rule-matched&lt;/th&gt;
         &lt;/tr&gt;
       &lt;/thead&gt;
       &lt;tbody data-input-table&gt;&lt;/tbody&gt;
@@ -1339,10 +1340,10 @@ html&gt;body{padding:0}&lt;/style&gt;
   &lt;/section&gt;
 
   &lt;div id=&quot;had-attention&quot; class=&quot;had-main had-section had-tab-panel&quot; data-tab-panel=&quot;attention&quot; role=&quot;tabpanel&quot; aria-label=&quot;Observed and expected coverage&quot; hidden&gt;
-    &lt;section class=&quot;had-panel&quot; aria-label=&quot;Observed and expected audited coverage by crisis&quot;&gt;
+    &lt;section class=&quot;had-panel&quot; aria-label=&quot;Observed and expected rule-matched coverage by crisis&quot;&gt;
       &lt;div class=&quot;had-chart-header&quot;&gt;
-        &lt;div class=&quot;had-title&quot;&gt;Observed vs expected audited coverage&lt;/div&gt;
-        &lt;div class=&quot;had-source&quot;&gt;Expected = selected audited matches x burden share&lt;/div&gt;
+        &lt;div class=&quot;had-title&quot;&gt;Observed vs expected rule-matched coverage&lt;/div&gt;
+        &lt;div class=&quot;had-source&quot;&gt;Expected = selected rule-matched pairs x burden share&lt;/div&gt;
       &lt;/div&gt;
       &lt;div class=&quot;had-bars&quot; data-bars&gt;&lt;/div&gt;
       &lt;div class=&quot;had-legend&quot;&gt;
@@ -1820,7 +1821,7 @@ html&gt;body{padding:0}&lt;/style&gt;
         if (!articles.length) {
           const empty = document.createElement(&#x27;div&#x27;);
           empty.className = &#x27;had-note&#x27;;
-          empty.textContent = &#x27;No audited matches for the selected journals.&#x27;;
+          empty.textContent = &#x27;No rule-matched pairs for the selected journals.&#x27;;
           list.appendChild(empty);
           return;
         }
