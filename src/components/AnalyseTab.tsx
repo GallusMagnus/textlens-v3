@@ -675,7 +675,7 @@ export default function AnalyseTab({
             } else if (mode === 'maaz') {
               modeDetails = {
                 title: 'MAAZ Advocacy Review',
-                desc: 'Named MAAZ lens for antizionism and public response',
+                desc: 'Activist lens for response to antizionism',
                 badgeColor: 'bg-red-50 text-red-700 border border-red-200',
                 badgeLabel: 'Advocacy lens',
                 activeBorderClass: sharedActiveBorderClass,
