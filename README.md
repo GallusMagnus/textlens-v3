@@ -15,7 +15,7 @@ This repo contains the extracted TextLens app, adapted to run locally in Codex w
    `npm install`
 2. Copy `.env.example` to `.env.local`
 3. Set `OPENAI_API_KEY` in `.env.local`
-4. Optionally set `TEXTLENS_MODEL` if you do not want the default `gpt-5.5`
+4. Optionally set `TEXTLENS_MODEL` if you do not want the default `gpt-6.2-sol`
 5. Run the app:
    `npm run dev`
 

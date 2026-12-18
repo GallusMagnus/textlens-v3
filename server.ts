@@ -657,7 +657,7 @@ async function startServer() {
   }
 
   function getAnalysisModel() {
-    return process.env.TEXTLENS_MODEL || process.env.OPENAI_MODEL || "gpt-5.5";
+    return process.env.TEXTLENS_MODEL || process.env.OPENAI_MODEL || "gpt-6.2-sol";
   }
 
   function createAnalysisTraceCollector() {
