@@ -178,8 +178,11 @@ export interface AccountabilityStageTwoResponse {
 export interface MaazTacticalFinding {
   id: string;
   exactQuote: string;
+  contextQuote: string;
   tactic: string;
   narrativeMechanism: string;
+  alternativeReading: string;
+  evidenceLimit: string;
   maazAnalyticalDeconstruction: string;
   responseProtocol: string;
   severity: 'moderate' | 'high' | 'severe';

@@ -609,7 +609,7 @@ export default function AnalyseTab({
             id: 'professional-family',
             title: 'Professional Modes',
             summary: 'For standards-based review in specialist, institutional, media and regulatory contexts.',
-            modes: ['general', 'decoding_antisemitism', 'maaz', 'healthcare', 'academic', 'legal_profession', 'bccsa', 'press_code', 'accountability'] as const
+            modes: ['maaz', 'general', 'decoding_antisemitism', 'healthcare', 'academic', 'legal_profession', 'bccsa', 'press_code', 'accountability'] as const
           }
         ] as const).map((family) => (
           <div key={family.id} className="space-y-3">
@@ -674,10 +674,10 @@ export default function AnalyseTab({
               };
             } else if (mode === 'maaz') {
               modeDetails = {
-                title: 'MAAZ (Antizionism)',
-                desc: 'Antizionism framework, tactical matrix',
+                title: 'MAAZ Advocacy Review',
+                desc: 'Named MAAZ lens for antizionism and public response',
                 badgeColor: 'bg-red-50 text-red-700 border border-red-200',
-                badgeLabel: 'Protocol',
+                badgeLabel: 'Advocacy lens',
                 activeBorderClass: sharedActiveBorderClass,
                 activeTextClass: sharedActiveTextClass
               };

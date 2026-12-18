@@ -159,9 +159,12 @@ export default function ExportTab({ activeReport, onNavigateToAnalyse }: ExportT
         maaz.findings.forEach((finding, index) => {
           report += `${index + 1}. ${finding.tactic}\n`;
           report += `   Quote: "${finding.exactQuote}"\n`;
+          if (finding.contextQuote) report += `   Additional context: "${finding.contextQuote}"\n`;
           report += `   Severity: ${finding.severity}\n`;
           report += `   Confidence: ${finding.confidence}\n`;
           report += `   Narrative mechanism: ${finding.narrativeMechanism}\n`;
+          report += `   Alternative reading: ${finding.alternativeReading || 'Not supplied'}\n`;
+          report += `   Evidence limit: ${finding.evidenceLimit || 'Not supplied'}\n`;
           report += `   MAAZ analytical deconstruction: ${finding.maazAnalyticalDeconstruction}\n`;
           report += `   Public response protocol: ${finding.responseProtocol}\n\n`;
         });
@@ -472,10 +475,10 @@ export default function ExportTab({ activeReport, onNavigateToAnalyse }: ExportT
         rows.push([
           "MAAZ Tactical Matrix Finding",
           finding.tactic,
-          finding.exactQuote,
+          finding.contextQuote ? `${finding.exactQuote} | Context: ${finding.contextQuote}` : finding.exactQuote,
           finding.narrativeMechanism,
           `Severity: ${finding.severity} / Confidence: ${finding.confidence}`,
-          `${finding.maazAnalyticalDeconstruction} | Public response protocol: ${finding.responseProtocol}`
+          `${finding.maazAnalyticalDeconstruction} | Alternative reading: ${finding.alternativeReading || 'Not supplied'} | Evidence limit: ${finding.evidenceLimit || 'Not supplied'} | Public response protocol: ${finding.responseProtocol}`
         ]);
       });
       rows.push([
@@ -836,7 +839,10 @@ export default function ExportTab({ activeReport, onNavigateToAnalyse }: ExportT
               doc.text(headerLines, marginX, currentY);
               currentY += Math.max(5, headerLines.length * 4.8);
               addParagraph(`"${finding.exactQuote}"`, { italic: true, indent: 4 });
+              if (finding.contextQuote) addParagraph(`Additional context: "${finding.contextQuote}"`, { italic: true, indent: 4 });
               addParagraph(`Narrative mechanism: ${finding.narrativeMechanism}`, { indent: 4 });
+              addParagraph(`Alternative reading: ${finding.alternativeReading || 'Not supplied'}`, { indent: 4 });
+              addParagraph(`Evidence limit: ${finding.evidenceLimit || 'Not supplied'}`, { indent: 4 });
               addParagraph(`MAAZ analytical deconstruction: ${finding.maazAnalyticalDeconstruction}`, { indent: 4 });
               addParagraph(`Public response protocol: ${finding.responseProtocol}`, { indent: 4 });
               currentY += 3;

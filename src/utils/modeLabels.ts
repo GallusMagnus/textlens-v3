@@ -19,7 +19,7 @@ export function getAnalysisModeLabel(mode?: string) {
     case 'accountability':
       return 'Accountability Mode';
     case 'maaz':
-      return 'MAAZ (Antizionism) Mode';
+      return 'MAAZ Advocacy Review';
     default:
       return mode || 'Unspecified Mode';
   }

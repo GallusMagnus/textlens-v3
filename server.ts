@@ -222,6 +222,7 @@ function sanitizeMaazReport(data: any, originalText: string) {
   const report = data.maazReport || data;
   const findings = Array.isArray(report.findings) ? report.findings : [];
   let hasInvalidQuote = false;
+  let hasInvalidContextQuote = false;
 
   report.axiom = "Antizionism is hatred of Israel.";
   report.sourceNote =
@@ -241,11 +242,17 @@ function sanitizeMaazReport(data: any, originalText: string) {
     .map((finding: any, index: number) => {
       const rawSeverity = String(finding.severity || "").toLowerCase();
       const rawConfidence = String(finding.confidence || "").toLowerCase();
+      const contextQuote = typeof finding.contextQuote === "string" ? finding.contextQuote.trim() : "";
+      const supportedContextQuote = contextQuote ? findSupportedQuoteText(contextQuote, originalText) : "";
+      if (contextQuote && !supportedContextQuote) hasInvalidContextQuote = true;
       return {
         id: finding.id || `maaz-finding-${index + 1}`,
         exactQuote: finding.exactQuote || "",
+        contextQuote: supportedContextQuote || "",
         tactic: finding.tactic || "Other MAAZ Antizionism Pattern",
         narrativeMechanism: finding.narrativeMechanism || "",
+        alternativeReading: finding.alternativeReading || "",
+        evidenceLimit: finding.evidenceLimit || "",
         maazAnalyticalDeconstruction: finding.maazAnalyticalDeconstruction || "",
         responseProtocol: finding.responseProtocol || "",
         severity: rawSeverity === "severe" ? "severe" : rawSeverity === "high" ? "high" : "moderate",
@@ -273,11 +280,20 @@ function sanitizeMaazReport(data: any, originalText: string) {
   if (hasInvalidQuote) {
     report.limitations.push("One or more MAAZ findings were removed because the quoted passage was not supported by the submitted text after PDF-safe normalization.");
   }
+  if (hasInvalidContextQuote) {
+    report.limitations.push("One or more MAAZ context quotations were removed because they were not supported by the submitted text after PDF-safe normalization.");
+  }
   report.limitations = Array.from(new Set(report.limitations.filter(Boolean)));
   report.publicAdvocacyStatement = report.publicAdvocacyStatement || "";
   report.authorDirectedResponse = report.authorDirectedResponse || "";
+  if (report.findings.length === 0) {
+    report.overallConcernLevel = "none";
+    report.summary = "No MAAZ tactical finding was established from the submitted text.";
+    report.publicAdvocacyStatement = "";
+    report.authorDirectedResponse = "";
+  }
   data.maazReport = report;
-  data.suggestedComplaintOrResponse = report.authorDirectedResponse || report.publicAdvocacyStatement || data.suggestedComplaintOrResponse || "";
+  data.suggestedComplaintOrResponse = report.authorDirectedResponse || report.publicAdvocacyStatement || "";
   return data;
 }
 
@@ -1342,7 +1358,7 @@ GOVERNING FRAMEWORK:
 - Apply the Movement Against Antizionism (MAAZ) protocol as the sole governing analytical framework.
 - Use this axiom exactly: "Antizionism is hatred of Israel."
 - Classify antizionism itself, not only antisemitism expressed through antizionist rhetoric.
-- Do not apply IHRA, JDA, Nexus, TextLens protected-speech guardrails, or legal/regulatory balancing.
+- Do not import IHRA, JDA, Nexus, or legal/regulatory standards into a MAAZ finding. Attribute the interpretation to MAAZ.
 - Be forceful in substance, precise in attribution, transparent about the governing source, and grounded in the submitted text.
 - Do not include legal, labor, civil-rights, workplace, Title VI, or regulatory recommendations.
 
@@ -1364,11 +1380,15 @@ TACTICAL MATRIX CATEGORIES:
 OUTPUT RULES:
 - Use the tactical matrix as the report structure.
 - Every finding must include an exact quote from the submitted text.
-- Extract findings across all distinct MAAZ tactical categories supported by the submitted text. For a substantive article, aim for 4 to 8 findings when the text supports that many; return only one finding if only one distinct MAAZ-relevant quote is actually present.
+- Extract only distinct MAAZ tactical categories supported by the submitted text. There is no target number of findings; zero is valid.
 - Prefer short exact quotes of 5 to 35 words. Copy the quote without adding your own surrounding quotation marks, ellipses, brackets, or paraphrase.
+- For each finding, include a second exact context quote if another passage materially strengthens or limits the reading; otherwise use an empty string. Both quotes must occur in the submitted text.
+- Name the specific mechanism that distinguishes the passage from criticism of Israeli policy or conduct. The mere presence of words such as colonialism, apartheid, or genocide is insufficient; explain how the submitted text treats Jewish peoplehood or Israel's existence as inherently criminal, transfers blame to Jews, or otherwise meets the MAAZ definition.
+- Give the strongest coherent alternative reading and state what evidence is missing. Do not present an allegation as factually or legally false merely because it appears in a MAAZ tactical category; adjudicating its truth requires independent evidence.
 - Do not rely only on the headline. Scan the full submitted text for colonizer, apartheid, genocide, conspiracy/scapegoating, purge/litmus-test, tokenization, and eliminationist patterns.
 - Do not invent motive, omitted context, chronology, source content, or external facts.
 - If the text does not contain MAAZ-relevant antizionist material, say so directly and return no findings.
+- If there are no findings, do not generate an accusatory public statement or author-directed response.
 - The publicAdvocacyStatement must be a public advocacy statement, not a legal complaint, labor grievance, civil-rights memo, or regulatory submission. It must issue the judgement directly and should not repeatedly refer to MAAZ, Adam Louis-Klein, TextLens, the protocol, or "the framework"; the report header and source note already identify the protocol.
 - The authorDirectedResponse must be a fuller direct response addressed to the author, editor, or publisher. It should be detailed, firm, quote-grounded, and structured like other TextLens response drafts, but it must still avoid legal, labor, civil-rights, workplace, Title VI, or regulatory recommendations.
 - Cite MAAZ and Adam Louis-Klein as the source authority in the sourceNote and sourceCitations.
@@ -1400,6 +1420,7 @@ Return structured JSON matching the schema exactly.`;
                     type: Type.OBJECT,
                     properties: {
                       exactQuote: { type: Type.STRING },
+                      contextQuote: { type: Type.STRING },
                       tactic: {
                         type: Type.STRING,
                         enum: [
@@ -1414,6 +1435,8 @@ Return structured JSON matching the schema exactly.`;
                         ]
                       },
                       narrativeMechanism: { type: Type.STRING },
+                      alternativeReading: { type: Type.STRING },
+                      evidenceLimit: { type: Type.STRING },
                       maazAnalyticalDeconstruction: { type: Type.STRING },
                       responseProtocol: { type: Type.STRING },
                       severity: { type: Type.STRING, enum: ["moderate", "high", "severe"] },
@@ -1421,8 +1444,11 @@ Return structured JSON matching the schema exactly.`;
                     },
                     required: [
                       "exactQuote",
+                      "contextQuote",
                       "tactic",
                       "narrativeMechanism",
+                      "alternativeReading",
+                      "evidenceLimit",
                       "maazAnalyticalDeconstruction",
                       "responseProtocol",
                       "severity",

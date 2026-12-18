@@ -683,7 +683,7 @@ export default function ReportTab({
               <span>MAAZ Tactical Matrix Findings ({maaz.findings.length})</span>
             </h3>
             <p className="text-slate-500 text-[11px] mt-0.5">
-              Each item follows the MAAZ matrix: tactic, severity, confidence, narrative mechanism, analytical deconstruction, and public response protocol.
+              Each item shows its quoted evidence, MAAZ mechanism, alternative reading, evidentiary limit, and response.
             </p>
           </div>
 
@@ -713,6 +713,12 @@ export default function ReportTab({
                     <div className="p-4 border-b lg:border-b-0 lg:border-r border-gray-150/80">
                       <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-gray-400 block mb-2">Quoted Passage</span>
                       <p className="font-serif italic text-gray-905 leading-relaxed text-[13px]">"{finding.exactQuote}"</p>
+                      {finding.contextQuote && (
+                        <div className="mt-3 pt-3 border-t border-gray-150/80">
+                          <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-gray-400 block mb-2">Additional Context</span>
+                          <p className="font-serif italic text-gray-700 leading-relaxed text-[12px]">"{finding.contextQuote}"</p>
+                        </div>
+                      )}
                     </div>
                     <div className="p-4">
                       <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-gray-400 block mb-2">Narrative Mechanism</span>
@@ -721,6 +727,14 @@ export default function ReportTab({
                     <div className="p-4 border-t border-gray-150/80 lg:border-r">
                       <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-gray-400 block mb-2">MAAZ Analytical Deconstruction</span>
                       <p className="text-xs text-slate-700 leading-relaxed">{finding.maazAnalyticalDeconstruction}</p>
+                    </div>
+                    <div className="p-4 border-t border-gray-150/80">
+                      <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-gray-400 block mb-2">Alternative Reading</span>
+                      <p className="text-xs text-slate-700 leading-relaxed">{finding.alternativeReading || 'No alternative reading supplied.'}</p>
+                    </div>
+                    <div className="p-4 border-t border-gray-150/80 lg:border-r">
+                      <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-gray-400 block mb-2">Evidence Limit</span>
+                      <p className="text-xs text-slate-700 leading-relaxed">{finding.evidenceLimit || 'No evidentiary limit supplied.'}</p>
                     </div>
                     <div className="p-4 border-t border-gray-150/80 bg-slate-50/45">
                       <span className="text-[9px] font-mono font-bold uppercase tracking-widest text-gray-400 block mb-2">Scalable Public Response Protocol</span>
